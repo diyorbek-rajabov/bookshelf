@@ -3,9 +3,9 @@
 GNU gettext is often missing on Windows and slim Docker images, so this
 command does the three things the project needs without it:
 
-    python manage.py translations extract   # update locale/*/LC_MESSAGES/django.po
-    python manage.py translations compile   # write django.mo next to each .po
-    python manage.py translations check     # fail if any message is untranslated
+    python backend/manage.py translations extract   # update backend/locale/*/LC_MESSAGES/django.po
+    python backend/manage.py translations compile   # write django.mo next to each .po
+    python backend/manage.py translations check     # fail if any message is untranslated
 
 Extraction understands exactly the forms used in this project:
 ``_()/gettext()/gettext_lazy()`` with a literal string in Python, and
@@ -27,8 +27,8 @@ from django.core.management.base import BaseCommand, CommandError
 from django.utils.translation import trim_whitespace
 
 GETTEXT_FUNCS = {"_", "gettext", "gettext_lazy", "gettext_noop"}
-PY_DIRS = ("apps", "config")
-TEMPLATE_DIRS = ("templates", "apps")
+PY_DIRS = ("backend/apps", "backend/config")
+TEMPLATE_DIRS = ("frontend/templates", "backend/apps")
 SKIP_PARTS = {"migrations", "tests", "__pycache__", ".venv"}
 PLURAL_FORMS = {
     "uz": "nplurals=2; plural=(n != 1);",
@@ -168,7 +168,7 @@ def write_po(path: Path, lang: str, entries: list[Entry], header: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     out = [
         "# Diyorbek's Bookshelf UI strings.",
-        "# Edit msgstr values, then run: python manage.py translations compile",
+        "# Edit msgstr values, then run: python backend/manage.py translations compile",
         "#",
         'msgid ""',
         "msgstr " + _quote(header),

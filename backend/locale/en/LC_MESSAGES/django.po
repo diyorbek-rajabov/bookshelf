@@ -1,5 +1,5 @@
 # Diyorbek's Bookshelf UI strings.
-# Edit msgstr values, then run: python manage.py translations compile
+# Edit msgstr values, then run: python backend/manage.py translations compile
 #
 msgid ""
 msgstr ""
@@ -11,399 +11,399 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/books/admin.py:114
+#: backend/apps/books/admin.py:114
 msgid "Main info"
 msgstr "Main info"
 
-#: apps/books/admin.py:117
+#: backend/apps/books/admin.py:117
 msgid "Translations"
 msgstr "Translations"
 
-#: apps/books/admin.py:118
+#: backend/apps/books/admin.py:119
 msgid "Cover & spine"
 msgstr "Cover & spine"
 
-#: apps/books/admin.py:119
-#: templates/books/detail.html:53
+#: backend/apps/books/admin.py:122
+#: frontend/templates/books/detail.html:53
 msgid "My review"
 msgstr "My review"
 
-#: apps/books/admin.py:120
+#: backend/apps/books/admin.py:123
 msgid "Publishing"
 msgstr "Publishing"
 
-#: apps/books/admin.py:127
+#: backend/apps/books/admin.py:130
 msgid "Find cover on Open Library"
 msgstr "Find cover on Open Library"
 
-#: apps/books/admin.py:138
+#: backend/apps/books/admin.py:141
 msgid "New cover: %(books)s"
 msgstr "New cover: %(books)s"
 
-#: apps/books/admin.py:140
+#: backend/apps/books/admin.py:143
 msgid "No cover found: %(books)s"
 msgstr "No cover found: %(books)s"
 
-#: apps/books/admin.py:142
-#: apps/books/models.py:117
+#: backend/apps/books/admin.py:145
+#: backend/apps/books/models.py:117
 msgid "cover"
 msgstr "cover"
 
-#: apps/books/admin.py:15
+#: backend/apps/books/admin.py:15
 msgid "Library"
 msgstr "Library"
 
-#: apps/books/admin.py:152
+#: backend/apps/books/admin.py:155
 msgid "preview"
 msgstr "preview"
 
-#: apps/books/admin.py:180
+#: backend/apps/books/admin.py:183
 msgid "Choose a cover to see the preview."
 msgstr "Choose a cover to see the preview."
 
-#: apps/books/admin.py:35
-#: apps/books/models.py:152
+#: backend/apps/books/admin.py:35
+#: backend/apps/books/models.py:152
 msgid "external link"
 msgstr "external link"
 
-#: apps/books/admin.py:38
-#: apps/books/models.py:152
+#: backend/apps/books/admin.py:38
+#: backend/apps/books/models.py:152
 msgid "Where to buy or read it."
 msgstr "Where to buy or read it."
 
-#: apps/books/admin.py:82
-#: apps/books/models.py:163
+#: backend/apps/books/admin.py:82
+#: backend/apps/books/models.py:163
 msgid "books"
 msgstr "books"
 
-#: apps/books/apps.py:9
-#: templates/books/home.html:25
+#: backend/apps/books/apps.py:9
+#: frontend/templates/books/home.html:25
 msgid "Bookshelf"
 msgstr "Bookshelf"
 
-#: apps/books/models.py:100
-#: apps/books/models.py:59
+#: backend/apps/books/models.py:100
+#: backend/apps/books/models.py:59
 msgid "genre"
 msgstr "genre"
 
-#: apps/books/models.py:102
+#: backend/apps/books/models.py:102
 msgid "pages"
 msgstr "pages"
 
-#: apps/books/models.py:104
+#: backend/apps/books/models.py:104
 msgid "synopsis"
 msgstr "synopsis"
 
-#: apps/books/models.py:104
+#: backend/apps/books/models.py:104
 msgid "A short description of the book."
 msgstr "A short description of the book."
 
-#: apps/books/models.py:105
+#: backend/apps/books/models.py:105
 msgid "my review"
 msgstr "my review"
 
-#: apps/books/models.py:106
+#: backend/apps/books/models.py:106
 msgid "favourite quote"
 msgstr "favourite quote"
 
-#: apps/books/models.py:108
+#: backend/apps/books/models.py:108
 msgid "rating"
 msgstr "rating"
 
-#: apps/books/models.py:112
+#: backend/apps/books/models.py:112
 msgid "From 1 to 5."
 msgstr "From 1 to 5."
 
-#: apps/books/models.py:114
+#: backend/apps/books/models.py:114
 msgid "status"
 msgstr "status"
 
-#: apps/books/models.py:120
+#: backend/apps/books/models.py:120
 msgid "JPG, PNG or WebP, up to 5 MB."
 msgstr "JPG, PNG or WebP, up to 5 MB."
 
-#: apps/books/models.py:122
+#: backend/apps/books/models.py:122
 msgid "cover thumbnail"
 msgstr "cover thumbnail"
 
-#: apps/books/models.py:124
+#: backend/apps/books/models.py:124
 msgid "cover colour"
 msgstr "cover colour"
 
-#: apps/books/models.py:128
+#: backend/apps/books/models.py:128
 msgid "Dominant colour extracted from the cover."
 msgstr "Dominant colour extracted from the cover."
 
-#: apps/books/models.py:131
+#: backend/apps/books/models.py:131
 msgid "cover source"
 msgstr "cover source"
 
-#: apps/books/models.py:135
+#: backend/apps/books/models.py:135
 msgid "Where the cover came from: empty for an upload, “placeholder” or “openlibrary:<id>”."
 msgstr "Where the cover came from: empty for an upload, “placeholder” or “openlibrary:<id>”."
 
-#: apps/books/models.py:138
+#: backend/apps/books/models.py:138
 msgid "spine colour"
 msgstr "spine colour"
 
-#: apps/books/models.py:142
+#: backend/apps/books/models.py:142
 msgid "Leave empty to use the cover's dominant colour."
 msgstr "Leave empty to use the cover's dominant colour."
 
-#: apps/books/models.py:145
+#: backend/apps/books/models.py:145
 msgid "spine text colour"
 msgstr "spine text colour"
 
-#: apps/books/models.py:149
+#: backend/apps/books/models.py:149
 msgid "Leave empty to pick black or white automatically."
 msgstr "Leave empty to pick black or white automatically."
 
-#: apps/books/models.py:153
-#: apps/books/models.py:55
+#: backend/apps/books/models.py:153
+#: backend/apps/books/models.py:55
 msgid "order"
 msgstr "order"
 
-#: apps/books/models.py:153
+#: backend/apps/books/models.py:153
 msgid "Lower comes first."
 msgstr "Lower comes first."
 
-#: apps/books/models.py:154
+#: backend/apps/books/models.py:154
 msgid "published"
 msgstr "published"
 
-#: apps/books/models.py:155
+#: backend/apps/books/models.py:155
 msgid "created"
 msgstr "created"
 
-#: apps/books/models.py:156
+#: backend/apps/books/models.py:156
 msgid "updated"
 msgstr "updated"
 
-#: apps/books/models.py:162
+#: backend/apps/books/models.py:162
 msgid "book"
 msgstr "book"
 
-#: apps/books/models.py:30
+#: backend/apps/books/models.py:30
 msgid "Enter a colour like #1F4FD8."
 msgstr "Enter a colour like #1F4FD8."
 
-#: apps/books/models.py:53
+#: backend/apps/books/models.py:53
 msgid "name"
 msgstr "name"
 
-#: apps/books/models.py:54
-#: apps/books/models.py:87
+#: backend/apps/books/models.py:54
+#: backend/apps/books/models.py:87
 msgid "slug"
 msgstr "slug"
 
-#: apps/books/models.py:60
+#: backend/apps/books/models.py:60
 msgid "genres"
 msgstr "genres"
 
-#: apps/books/models.py:81
+#: backend/apps/books/models.py:81
 msgid "Read"
 msgstr "Read"
 
-#: apps/books/models.py:82
+#: backend/apps/books/models.py:82
 msgid "Reading"
 msgstr "Reading"
 
-#: apps/books/models.py:83
+#: backend/apps/books/models.py:83
 msgid "Want to read"
 msgstr "Want to read"
 
-#: apps/books/models.py:85
+#: backend/apps/books/models.py:85
 msgid "title"
 msgstr "title"
 
-#: apps/books/models.py:91
+#: backend/apps/books/models.py:91
 msgid "Leave empty to generate it from the Uzbek title."
 msgstr "Leave empty to generate it from the Uzbek title."
 
-#: apps/books/models.py:93
+#: backend/apps/books/models.py:93
 msgid "author"
 msgstr "author"
 
-#: apps/books/models.py:95
+#: backend/apps/books/models.py:95
 msgid "year published"
 msgstr "year published"
 
-#: apps/books/services/images.py:48
+#: backend/apps/books/services/images.py:48
 msgid "Upload a valid JPG, PNG or WebP image."
 msgstr "Upload a valid JPG, PNG or WebP image."
 
-#: apps/books/services/images.py:52
+#: backend/apps/books/services/images.py:52
 msgid "Only JPG, PNG and WebP images are allowed."
 msgstr "Only JPG, PNG and WebP images are allowed."
 
-#: apps/books/services/images.py:54
+#: backend/apps/books/services/images.py:54
 msgid "The image is too large in pixels."
 msgstr "The image is too large in pixels."
 
-#: apps/books/services/images.py:63
+#: backend/apps/books/services/images.py:63
 msgid "The cover must be at most %(limit)s MB."
 msgstr "The cover must be at most %(limit)s MB."
 
-#: apps/books/views.py:37
+#: backend/apps/books/views.py:37
 msgid "All"
 msgstr "All"
 
-#: apps/books/views.py:38
+#: backend/apps/books/views.py:38
 msgid "Book %(index)s of %(total)s: %(title)s by %(author)s"
 msgstr "Book %(index)s of %(total)s: %(title)s by %(author)s"
 
-#: apps/books/views.py:39
+#: backend/apps/books/views.py:39
 msgid "Open the page of “%(title)s” by %(author)s"
 msgstr "Open the page of “%(title)s” by %(author)s"
 
-#: apps/books/views.py:40
+#: backend/apps/books/views.py:40
 msgid "No books in this genre yet."
 msgstr "No books in this genre yet."
 
-#: apps/books/views.py:41
+#: backend/apps/books/views.py:41
 msgid "Could not load the books. Check your connection and try again."
 msgstr "Could not load the books. Check your connection and try again."
 
-#: apps/books/views.py:42
+#: backend/apps/books/views.py:42
 msgid "Loading books…"
 msgstr "Loading books…"
 
-#: config/settings/base.py:103
+#: backend/config/settings/base.py:107
 msgid "Uzbek"
 msgstr "Uzbek"
 
-#: config/settings/base.py:104
+#: backend/config/settings/base.py:108
 msgid "Russian"
 msgstr "Russian"
 
-#: config/settings/base.py:105
+#: backend/config/settings/base.py:109
 msgid "English"
 msgstr "English"
 
-#: templates/404.html:10
-#: templates/books/about.html:16
-#: templates/books/detail.html:33
+#: frontend/templates/404.html:10
+#: frontend/templates/books/about.html:16
+#: frontend/templates/books/detail.html:33
 msgid "Back to shelf"
 msgstr "Back to shelf"
 
-#: templates/404.html:4
+#: frontend/templates/404.html:4
 msgid "Page not found"
 msgstr "Page not found"
 
-#: templates/404.html:8
+#: frontend/templates/404.html:8
 msgid "This page is not on the shelf"
 msgstr "This page is not on the shelf"
 
-#: templates/404.html:9
+#: frontend/templates/404.html:9
 msgid "The book may have been moved or is not published yet."
 msgstr "The book may have been moved or is not published yet."
 
-#: templates/base.html:26
+#: frontend/templates/base.html:26
 msgid "Skip to content"
 msgstr "Skip to content"
 
-#: templates/base.html:30
+#: frontend/templates/base.html:30
 msgid "Site"
 msgstr "Site"
 
-#: templates/base.html:31
-#: templates/books/about.html:4
+#: frontend/templates/base.html:31
+#: frontend/templates/books/about.html:4
 msgid "About"
 msgstr "About"
 
-#: templates/base.html:32
+#: frontend/templates/base.html:32
 msgid "Language"
 msgstr "Language"
 
-#: templates/base.html:48
+#: frontend/templates/base.html:48
 msgid "One book at a time."
 msgstr "One book at a time."
 
-#: templates/base.html:7
+#: frontend/templates/base.html:7
 msgid "The books I have read, on a quiet three-dimensional shelf."
 msgstr "The books I have read, on a quiet three-dimensional shelf."
 
-#: templates/books/about.html:10
+#: frontend/templates/books/about.html:10
 msgid "Hi, I'm Diyorbek. This is my personal shelf: the books I have read, the ones I am reading now and a few I am looking forward to."
 msgstr "Hi, I'm Diyorbek. This is my personal shelf: the books I have read, the ones I am reading now and a few I am looking forward to."
 
-#: templates/books/about.html:11
+#: frontend/templates/books/about.html:11
 msgid "Each book has a short description, my own notes and a line that stayed with me. The shelf is not a ranking, just a quiet record of reading."
 msgstr "Each book has a short description, my own notes and a line that stayed with me. The shelf is not a ranking, just a quiet record of reading."
 
-#: templates/books/about.html:13
+#: frontend/templates/books/about.html:13
 msgid "books read"
 msgstr "books read"
 
-#: templates/books/about.html:14
+#: frontend/templates/books/about.html:14
 msgid "reading now"
 msgstr "reading now"
 
-#: templates/books/about.html:5
+#: frontend/templates/books/about.html:5
 msgid "Why this shelf exists and how the books get here."
 msgstr "Why this shelf exists and how the books get here."
 
-#: templates/books/about.html:9
+#: frontend/templates/books/about.html:9
 msgid "About this shelf"
 msgstr "About this shelf"
 
-#: templates/books/detail.html:41
+#: frontend/templates/books/detail.html:41
 msgid "%(pages)s pages"
 msgstr "%(pages)s pages"
 
-#: templates/books/detail.html:45
+#: frontend/templates/books/detail.html:45
 msgid "Rating: %(rating)s out of 5"
 msgstr "Rating: %(rating)s out of 5"
 
-#: templates/books/detail.html:61
+#: frontend/templates/books/detail.html:61
 msgid "Favourite quote"
 msgstr "Favourite quote"
 
-#: templates/books/detail.html:68
+#: frontend/templates/books/detail.html:68
 msgid "Where to read or buy"
 msgstr "Where to read or buy"
 
-#: templates/books/detail.html:70
+#: frontend/templates/books/detail.html:70
 msgid "opens in a new tab"
 msgstr "opens in a new tab"
 
-#: templates/books/home.html:14
-#: templates/books/home.html:4
+#: frontend/templates/books/home.html:14
+#: frontend/templates/books/home.html:4
 msgid "Books I have read"
 msgstr "Books I have read"
 
-#: templates/books/home.html:15
+#: frontend/templates/books/home.html:15
 msgid "A small library, one spine at a time. Pick a book to read my notes."
 msgstr "A small library, one spine at a time. Pick a book to read my notes."
 
-#: templates/books/home.html:18
+#: frontend/templates/books/home.html:18
 msgid "Genres"
 msgstr "Genres"
 
-#: templates/books/home.html:24
+#: frontend/templates/books/home.html:24
 msgid "carousel"
 msgstr "carousel"
 
-#: templates/books/home.html:45
+#: frontend/templates/books/home.html:45
 msgid "Try again"
 msgstr "Try again"
 
-#: templates/books/home.html:49
+#: frontend/templates/books/home.html:49
 msgid "Previous book"
 msgstr "Previous book"
 
-#: templates/books/home.html:56
+#: frontend/templates/books/home.html:56
 msgid "Next book"
 msgstr "Next book"
 
-#: templates/books/home.html:60
+#: frontend/templates/books/home.html:60
 msgid "Use ← → keys, scroll or swipe. Click the book in the middle to open it."
 msgstr "Use ← → keys, scroll or swipe. Click the book in the middle to open it."
 
-#: templates/books/home.html:66
+#: frontend/templates/books/home.html:66
 msgid "All books"
 msgstr "All books"
 
-#: templates/books/home.html:71
+#: frontend/templates/books/home.html:71
 msgid "No books here yet."
 msgstr "No books here yet."

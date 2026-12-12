@@ -26,17 +26,17 @@ cp .env.example .env                 # Windows: copy .env.example .env
 # put a real SECRET_KEY into .env:
 python -c "import secrets; print(secrets.token_urlsafe(50))"
 
-python manage.py migrate
-python manage.py seed_books          # 5 genres, 26 sample books with generated covers
-python manage.py fetch_covers        # optional: real covers from Open Library (needs internet)
-python manage.py createsuperuser
-python manage.py runserver
+python backend/manage.py migrate
+python backend/manage.py seed_books          # 5 genres, 26 sample books with generated covers
+python backend/manage.py fetch_covers        # optional: real covers from Open Library (needs internet)
+python backend/manage.py createsuperuser
+python backend/manage.py runserver
 ```
 
 - Site: <http://127.0.0.1:8000/> (redirects to `/uz/`, or to `/ru/` / `/en/` by your browser language)
 - Admin: <http://127.0.0.1:8000/manage/>: the path is `ADMIN_URL` in `.env`
 
-The compiled translations (`locale/*/LC_MESSAGES/django.mo`) are in the repository, so nothing else is needed.
+The compiled translations (`backend/locale/*/LC_MESSAGES/django.mo`) are in the repository, so nothing else is needed.
 
 ## Adding a book
 
@@ -55,13 +55,13 @@ book everywhere (shelf, API, detail page, sitemap) without deleting it.
 
 | Command | What it does |
 | --- | --- |
-| `python manage.py seed_books` | Creates or updates 5 genres and 26 sample books (uz/ru/en) with Pillow-drawn covers. Safe to run again. |
-| `python manage.py seed_books --reset` | Deletes **all** books and genres first. |
-| `python manage.py fetch_covers` | Replaces the drawn covers of the sample books with real covers from Open Library (pinned cover ids). Never touches covers uploaded in the admin. |
-| `python manage.py fetch_covers --search [slug …]` | Also searches Open Library (English title + author) for books without a pinned id. `--force` replaces uploaded covers too. |
-| `python manage.py translations extract` | Collects UI strings from templates and Python into `locale/*/LC_MESSAGES/django.po`, keeping existing translations. |
-| `python manage.py translations compile` | Compiles `.po` → `.mo`. |
-| `python manage.py translations check` | Fails if any string is untranslated or a `.mo` is out of date (it is also run by the tests). |
+| `python backend/manage.py seed_books` | Creates or updates 5 genres and 26 sample books (uz/ru/en) with Pillow-drawn covers. Safe to run again. |
+| `python backend/manage.py seed_books --reset` | Deletes **all** books and genres first. |
+| `python backend/manage.py fetch_covers` | Replaces the drawn covers of the sample books with real covers from Open Library (pinned cover ids). Never touches covers uploaded in the admin. |
+| `python backend/manage.py fetch_covers --search [slug …]` | Also searches Open Library (English title + author) for books without a pinned id. `--force` replaces uploaded covers too. |
+| `python backend/manage.py translations extract` | Collects UI strings from templates and Python into `backend/locale/*/LC_MESSAGES/django.po`, keeping existing translations. |
+| `python backend/manage.py translations compile` | Compiles `.po` → `.mo`. |
+| `python backend/manage.py translations check` | Fails if any string is untranslated or a `.mo` is out of date (it is also run by the tests). |
 | `pytest` | Runs the test suite (models, API, admin, views, i18n). |
 | `ruff check . && ruff format --check .` | Lint and formatting. |
 
@@ -72,25 +72,32 @@ files.
 ## How it is built
 
 ```
-config/                 settings (base / dev / prod / test), urls, wsgi, static storage
-apps/books/
-  models.py             Genre, Book (slug, thumbnails, spine colours, spine width)
-  translation.py        translated fields: Genre.name, Book.title / synopsis / my_review / favorite_quote
-  admin.py              tabbed uz/ru/en admin, list thumbnails, live cover + spine preview
-  api.py, serializers.py, api_urls.py    read-only DRF API
-  views.py, urls.py     server-rendered pages (home, detail, about), robots.txt
-  sitemaps.py           sitemap with hreflang alternates
-  services/images.py    upload validation, WebP thumbnails, dominant colour, WCAG contrast
-  services/placeholders.py   Pillow-drawn seed covers
-  management/commands/  seed_books, translations
-  tests/                pytest suite
-templates/              base, home, detail, about, 404, 500
-static/css/main.css     all site styles (design tokens at the top)
-static/js/              app.js (page wiring), shelf.js (3D shelf), tabs.js (accessible tabs)
-static/fonts/           self-hosted Noto Serif + Inter (Latin, Latin Extended, Cyrillic; OFL)
-static/admin/books/     admin preview script and styles
-locale/{uz,ru,en}/      UI translations
+backend/                    everything that runs on the server (Python / Django)
+  manage.py
+  config/                   settings (base / dev / prod / test), urls, wsgi, static storage
+  apps/books/
+    models.py               Genre, Book (slug, thumbnails, spine colours, spine width)
+    translation.py          translated fields: Genre.name, Book.title / synopsis / my_review / favorite_quote
+    admin.py                tabbed uz/ru/en admin, list thumbnails, live cover + spine preview
+    api.py, serializers.py, api_urls.py    read-only DRF API
+    views.py, urls.py       server-rendered pages (home, detail, about), robots.txt
+    sitemaps.py             sitemap with hreflang alternates
+    services/images.py      upload validation, WebP thumbnails, dominant colour, WCAG contrast
+    services/placeholders.py     Pillow-drawn seed covers
+    services/openlibrary.py      Open Library cover search and download
+    management/commands/    seed_books, fetch_covers, translations
+    tests/                  pytest suite
+  locale/{uz,ru,en}/        UI translations
+frontend/                   everything the browser gets
+  templates/                base, home, detail, about, 404, 500
+  static/css/main.css       all site styles (design tokens at the top)
+  static/js/                app.js (page wiring), shelf.js (3D shelf), tabs.js (accessible tabs)
+  static/fonts/             self-hosted Noto Serif + Inter (Latin, Latin Extended, Cyrillic; OFL)
+  static/img/               wood wall, plank and paper textures (SVG)
+  static/admin/books/       admin preview script and styles
 ```
+
+`.env`, `db.sqlite3`, `media/` and `staticfiles/` stay in the repository root (none of them are committed).
 
 ### API
 
@@ -196,9 +203,9 @@ cp .env.example .env    # then edit it:
 #   ADMIN_URL=<something-private>/
 #   MEDIA_ROOT=/var/www/bookshelf/media
 export DJANGO_SETTINGS_MODULE=config.settings.prod
-.venv/bin/python manage.py migrate
-.venv/bin/python manage.py collectstatic --noinput
-.venv/bin/python manage.py createsuperuser
+.venv/bin/python backend/manage.py migrate
+.venv/bin/python backend/manage.py collectstatic --noinput
+.venv/bin/python backend/manage.py createsuperuser
 ```
 
 Static files are served by WhiteNoise from the app: they are hashed, gzip-compressed and cached for a year, and the ES module
@@ -216,7 +223,7 @@ User=bookshelf
 Group=www-data
 WorkingDirectory=/srv/bookshelf/app
 Environment=DJANGO_SETTINGS_MODULE=config.settings.prod
-ExecStart=/srv/bookshelf/app/.venv/bin/gunicorn config.wsgi:application \
+ExecStart=/srv/bookshelf/app/.venv/bin/gunicorn --chdir backend config.wsgi:application \
           --bind unix:/run/bookshelf/gunicorn.sock --workers 3 --timeout 30
 RuntimeDirectory=bookshelf
 Restart=on-failure
@@ -269,12 +276,12 @@ certbot --nginx -d books.example.com
 nginx -t && systemctl reload nginx
 ```
 
-To update: `git pull && .venv/bin/pip install -r requirements.txt && .venv/bin/python manage.py migrate && .venv/bin/python manage.py collectstatic --noinput && systemctl restart bookshelf`.
+To update: `git pull && .venv/bin/pip install -r requirements.txt && .venv/bin/python backend/manage.py migrate && .venv/bin/python backend/manage.py collectstatic --noinput && systemctl restart bookshelf`.
 
 Back up the database (`pg_dump bookshelf`) and `/var/www/bookshelf/media/`.
 
 ## Fonts and licences
 
 Noto Serif and Inter are self-hosted woff2 subsets (Latin, Latin Extended, Cyrillic), so Uzbek `oʻ gʻ` and Russian render with
-the intended fonts. Both are under the SIL Open Font License 1.1 (`static/fonts/OFL-*.txt`). The seed cover generator uses a Noto Serif TTF
-(`apps/books/services/assets/`).
+the intended fonts. Both are under the SIL Open Font License 1.1 (`frontend/static/fonts/OFL-*.txt`). The seed cover generator uses a Noto Serif TTF
+(`backend/apps/books/services/assets/`).
