@@ -1,0 +1,112 @@
+.bookshelf-list-thumb {
+  display: block;
+  width: 36px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.bookshelf-preview {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  gap: 12px 6px;
+  align-items: end;
+  justify-content: start;
+}
+
+.bookshelf-preview__spine {
+  height: 240px;
+  width: 38px;
+  border-radius: 3px 1px 1px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 10px;
+  box-sizing: border-box;
+  box-shadow: inset -4px 0 6px rgba(0, 0, 0, 0.18), inset 2px 0 0 rgba(255, 255, 255, 0.18);
+  transition: background-color 0.2s, color 0.2s, width 0.2s;
+}
+
+.bookshelf-preview__title {
+  writing-mode: vertical-rl;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 180px;
+}
+
+.bookshelf-preview__initials {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.bookshelf-preview__cover {
+  width: 160px;
+  height: 240px;
+  background: #f6f3ee;
+  border: 1px dashed #c9c2b6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 1px 3px 3px 1px;
+}
+
+.bookshelf-preview__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bookshelf-preview__empty {
+  padding: 12px;
+  text-align: center;
+  color: #6b665e;
+  font-size: 12px;
+}
+
+.bookshelf-preview__meta {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  font-size: 12px;
+  color: var(--body-quiet-color, #666);
+}
+
+.bookshelf-preview__swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.bookshelf-color-picker {
+  width: 36px;
+  height: 28px;
+  padding: 0 2px;
+  margin-left: 6px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.bookshelf-color-picker.is-auto {
+  opacity: 0.45;
+}
+
+.bookshelf-color-reset {
+  margin-left: 6px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.js-hex-color.is-invalid {
+  border-color: #ba2121 !important;
+}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "About" %} · {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% translate "Why this shelf exists and how the books get here." %}{% endblock %}
+
+{% block content %}
+<div class="prose">
+  <h1>{% translate "About this shelf" %}</h1>
+  <p>{% translate "Hi, I'm Diyorbek. This is my personal shelf: the books I have read, the ones I am reading now and a few I am looking forward to." %}</p>
+  <p>{% translate "Each book has a short description, my own notes and a line that stayed with me. The shelf is not a ranking, just a quiet record of reading." %}</p>
+  <ul class="stats">
+    <li><strong>{{ stats.read }}</strong><span>{% translate "books read" %}</span></li>
+    <li><strong>{{ stats.reading }}</strong><span>{% translate "reading now" %}</span></li>
+  </ul>
+  <p><a href="{% url "books:home" %}">{% translate "Back to shelf" %}</a></p>
+</div>
+{% endblock %}

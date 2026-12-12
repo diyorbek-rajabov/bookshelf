@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{{ SITE_NAME }} — {% translate "Books I have read" %}{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block head %}
+  <link rel="modulepreload" href="{% static "js/shelf.js" %}">
+{% endblock %}
+
+{% block content %}
+<div class="home">
+  <div class="home__intro">
+    <h1 class="visually-hidden">{% translate "Books I have read" %}</h1>
+    <p class="home__lede">{% translate "A small library, one spine at a time. Pick a book to read my notes." %}</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="{% translate "Genres" %}" data-tabs hidden></div>
+
+  <section
+    class="shelf"
+    id="shelf-panel"
+    role="region"
+    aria-roledescription="{% translate "carousel" %}"
+    aria-label="{% translate "Bookshelf" %}"
+    tabindex="0"
+    data-shelf
+    data-api-books="{{ api_books_url }}"
+    data-api-genres="{{ api_genres_url }}"
+    data-initial-genre="{{ initial_genre }}"
+    data-initial-book="{{ initial_book }}"
+  >
+    <div class="shelf__stage" data-stage>
+      <div class="shelf__swap" data-swap>
+        <div class="shelf__track" data-track></div>
+      </div>
+      <div class="shelf__skeleton" data-skeleton aria-hidden="true">
+        {% for i in "123456789" %}<span class="shelf__ghost" style="--i: {{ forloop.counter0 }}"></span>{% endfor %}
+      </div>
+      <div class="shelf__plank" aria-hidden="true"></div>
+    </div>
+
+    <div class="shelf__message" data-message hidden>
+      <p class="shelf__message-text" data-message-text></p>
+      <button type="button" class="button button--ghost" data-retry hidden>{% translate "Try again" %}</button>
+    </div>
+
+    <div class="shelf__controls">
+      <button type="button" class="icon-button" data-prev aria-label="{% translate "Previous book" %}" aria-controls="shelf-panel">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="shelf__caption" data-caption>
+        <p class="shelf__caption-title" data-caption-title>&nbsp;</p>
+        <p class="shelf__caption-meta" data-caption-meta>&nbsp;</p>
+      </div>
+      <button type="button" class="icon-button" data-next aria-label="{% translate "Next book" %}" aria-controls="shelf-panel">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="shelf__hint" aria-hidden="true">{% translate "Use ← → keys, scroll or swipe. Click the book in the middle to open it." %}</p>
+    <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-live></p>
+  </section>
+
+  <noscript>
+    <div class="noscript-list">
+      <h2>{% translate "All books" %}</h2>
+      <ul>
+        {% for book in books %}
+        <li><a href="{{ book.get_absolute_url }}">{{ book.title }}</a> — {{ book.author }}{% if book.year_published %}, {{ book.year_published }}{% endif %}</li>
+        {% empty %}
+        <li>{% translate "No books here yet." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </noscript>
+</div>
+
+{{ shelf_strings|json_script:"shelf-strings" }}
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static "js/app.js" %}"></script>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Page not found" %} · {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="prose">
+  <h1>{% translate "This page is not on the shelf" %}</h1>
+  <p>{% translate "The book may have been moved or is not published yet." %}</p>
+  <p><a class="button" href="{% url "books:home" %}">{% translate "Back to shelf" %}</a></p>
+</div>
+{% endblock %}

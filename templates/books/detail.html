@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ book.title }} — {{ book.author }} · {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{{ meta_description }}{% endblock %}
+{% block body_class %}page-detail{% endblock %}
+
+{% block og %}
+  <meta property="og:type" content="book">
+  <meta property="og:title" content="{{ book.title }} — {{ book.author }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  {% if og_image %}<meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:alt" content="{{ book.title }}">{% endif %}
+  <meta property="book:author" content="{{ book.author }}">
+  {% if book.year_published %}<meta property="book:release_date" content="{{ book.year_published }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ book.title }} — {{ book.author }}">
+  <meta name="twitter:description" content="{{ meta_description }}">
+  {% if og_image %}<meta name="twitter:image" content="{{ og_image }}">{% endif %}
+{% endblock %}
+
+{% block head %}
+  {% if thumb_url %}<link rel="preload" as="image" href="{{ thumb_url }}">{% endif %}
+  <script type="application/ld+json">{{ json_ld }}</script>
+{% endblock %}
+
+{% block content %}
+<article class="detail" lang="{{ LANGUAGE_CODE }}">
+  <div class="detail__text">
+    <a class="back-link" href="{{ back_url }}">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      {% translate "Back to shelf" %}
+    </a>
+
+    <p class="detail__kicker">{{ book.genre.name }}{% if book.year_published %} · {{ book.year_published }}{% endif %}</p>
+    <h1 class="detail__title">{{ book.title }}</h1>
+    <p class="detail__author">{{ book.author }}</p>
+
+    <p class="detail__meta">
+      {% if book.pages %}<span>{% blocktranslate trimmed with pages=book.pages %}{{ pages }} pages{% endblocktranslate %}</span><span class="detail__meta-sep" aria-hidden="true"></span>{% endif %}
+      <span><span class="status-dot status-dot--{{ book.status }}" aria-hidden="true"></span>{{ book.get_status_display }}</span>
+      {% if book.rating %}
+      <span class="detail__meta-sep" aria-hidden="true"></span>
+      <span class="stars" role="img" aria-label="{% blocktranslate trimmed with rating=book.rating %}Rating: {{ rating }} out of 5{% endblocktranslate %}">{% for i in rating_range %}{% if i <= book.rating %}★{% else %}<span class="stars__off">★</span>{% endif %}{% endfor %}</span>
+      {% endif %}
+    </p>
+
+    <p class="detail__synopsis">{{ book.synopsis }}</p>
+
+    {% if book.my_review %}
+    <section class="review" aria-labelledby="review-heading">
+      <h2 class="review__heading" id="review-heading">{% translate "My review" %}</h2>
+      <div class="review__text">{{ book.my_review|linebreaks }}</div>
+    </section>
+    {% endif %}
+
+    {% if book.favorite_quote %}
+    <figure class="quote">
+      <blockquote><p>{{ book.favorite_quote }}</p></blockquote>
+      <figcaption class="visually-hidden">{% translate "Favourite quote" %}</figcaption>
+    </figure>
+    {% endif %}
+
+    {% if book.external_url %}
+    <p class="detail__actions">
+      <a class="button" href="{{ book.external_url }}" target="_blank" rel="noopener noreferrer">
+        {% translate "Where to read or buy" %}
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="visually-hidden">({% translate "opens in a new tab" %})</span>
+      </a>
+    </p>
+    {% endif %}
+  </div>
+
+  <figure class="detail__cover-wrap">
+    {% if cover_url %}
+    <img class="detail__cover" src="{{ thumb_url }}" srcset="{{ thumb_url }} 400w, {{ cover_url }} {{ cover_width }}w"
+         sizes="(max-width: 639px) 220px, (max-width: 860px) 280px, 400px"
+         width="{{ cover_width }}" height="{{ cover_height }}" alt="{{ book.title }}" decoding="async" fetchpriority="high">
+    {% endif %}
+  </figure>
+</article>
+{% endblock %}

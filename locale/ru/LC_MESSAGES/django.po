@@ -1,0 +1,409 @@
+# Diyorbek's Bookshelf UI strings.
+# Edit msgstr values, then run: python manage.py translations compile
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bookshelf 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: apps/books/admin.py:114
+msgid "Main info"
+msgstr "Основное"
+
+#: apps/books/admin.py:117
+msgid "Translations"
+msgstr "Переводы"
+
+#: apps/books/admin.py:118
+msgid "Cover & spine"
+msgstr "Обложка и корешок"
+
+#: apps/books/admin.py:119
+#: templates/books/detail.html:53
+msgid "My review"
+msgstr "Мой отзыв"
+
+#: apps/books/admin.py:120
+msgid "Publishing"
+msgstr "Публикация"
+
+#: apps/books/admin.py:127
+msgid "Find cover on Open Library"
+msgstr "Найти обложку в Open Library"
+
+#: apps/books/admin.py:138
+msgid "New cover: %(books)s"
+msgstr "Новая обложка: %(books)s"
+
+#: apps/books/admin.py:140
+msgid "No cover found: %(books)s"
+msgstr "Обложка не найдена: %(books)s"
+
+#: apps/books/admin.py:142
+#: apps/books/models.py:117
+msgid "cover"
+msgstr "обложка"
+
+#: apps/books/admin.py:15
+msgid "Library"
+msgstr "Библиотека"
+
+#: apps/books/admin.py:152
+msgid "preview"
+msgstr "предпросмотр"
+
+#: apps/books/admin.py:180
+msgid "Choose a cover to see the preview."
+msgstr "Выберите обложку, чтобы увидеть предпросмотр."
+
+#: apps/books/admin.py:35
+#: apps/books/models.py:152
+msgid "external link"
+msgstr "внешняя ссылка"
+
+#: apps/books/admin.py:38
+#: apps/books/models.py:152
+msgid "Where to buy or read it."
+msgstr "Где купить или прочитать."
+
+#: apps/books/admin.py:82
+#: apps/books/models.py:163
+msgid "books"
+msgstr "книги"
+
+#: apps/books/apps.py:9
+#: templates/books/home.html:25
+msgid "Bookshelf"
+msgstr "Книжная полка"
+
+#: apps/books/models.py:100
+#: apps/books/models.py:59
+msgid "genre"
+msgstr "жанр"
+
+#: apps/books/models.py:102
+msgid "pages"
+msgstr "страницы"
+
+#: apps/books/models.py:104
+msgid "synopsis"
+msgstr "краткое содержание"
+
+#: apps/books/models.py:104
+msgid "A short description of the book."
+msgstr "Краткое описание книги."
+
+#: apps/books/models.py:105
+msgid "my review"
+msgstr "мой отзыв"
+
+#: apps/books/models.py:106
+msgid "favourite quote"
+msgstr "любимая цитата"
+
+#: apps/books/models.py:108
+msgid "rating"
+msgstr "оценка"
+
+#: apps/books/models.py:112
+msgid "From 1 to 5."
+msgstr "От 1 до 5."
+
+#: apps/books/models.py:114
+msgid "status"
+msgstr "статус"
+
+#: apps/books/models.py:120
+msgid "JPG, PNG or WebP, up to 5 MB."
+msgstr "JPG, PNG или WebP, до 5 МБ."
+
+#: apps/books/models.py:122
+msgid "cover thumbnail"
+msgstr "миниатюра обложки"
+
+#: apps/books/models.py:124
+msgid "cover colour"
+msgstr "цвет обложки"
+
+#: apps/books/models.py:128
+msgid "Dominant colour extracted from the cover."
+msgstr "Основной цвет, определённый по обложке."
+
+#: apps/books/models.py:131
+msgid "cover source"
+msgstr "источник обложки"
+
+#: apps/books/models.py:135
+msgid "Where the cover came from: empty for an upload, “placeholder” or “openlibrary:<id>”."
+msgstr "Откуда взята обложка: пусто для загруженной, «placeholder» или «openlibrary:<id>»."
+
+#: apps/books/models.py:138
+msgid "spine colour"
+msgstr "цвет корешка"
+
+#: apps/books/models.py:142
+msgid "Leave empty to use the cover's dominant colour."
+msgstr "Оставьте пустым, чтобы взять основной цвет обложки."
+
+#: apps/books/models.py:145
+msgid "spine text colour"
+msgstr "цвет текста на корешке"
+
+#: apps/books/models.py:149
+msgid "Leave empty to pick black or white automatically."
+msgstr "Оставьте пустым, чтобы чёрный или белый выбирался автоматически."
+
+#: apps/books/models.py:153
+#: apps/books/models.py:55
+msgid "order"
+msgstr "порядок"
+
+#: apps/books/models.py:153
+msgid "Lower comes first."
+msgstr "Меньшее значение идёт первым."
+
+#: apps/books/models.py:154
+msgid "published"
+msgstr "опубликовано"
+
+#: apps/books/models.py:155
+msgid "created"
+msgstr "создано"
+
+#: apps/books/models.py:156
+msgid "updated"
+msgstr "обновлено"
+
+#: apps/books/models.py:162
+msgid "book"
+msgstr "книга"
+
+#: apps/books/models.py:30
+msgid "Enter a colour like #1F4FD8."
+msgstr "Введите цвет в формате #1F4FD8."
+
+#: apps/books/models.py:53
+msgid "name"
+msgstr "название"
+
+#: apps/books/models.py:54
+#: apps/books/models.py:87
+msgid "slug"
+msgstr "slug"
+
+#: apps/books/models.py:60
+msgid "genres"
+msgstr "жанры"
+
+#: apps/books/models.py:81
+msgid "Read"
+msgstr "Прочитано"
+
+#: apps/books/models.py:82
+msgid "Reading"
+msgstr "Читаю"
+
+#: apps/books/models.py:83
+msgid "Want to read"
+msgstr "Хочу прочитать"
+
+#: apps/books/models.py:85
+msgid "title"
+msgstr "название"
+
+#: apps/books/models.py:91
+msgid "Leave empty to generate it from the Uzbek title."
+msgstr "Оставьте пустым, чтобы создать из узбекского названия."
+
+#: apps/books/models.py:93
+msgid "author"
+msgstr "автор"
+
+#: apps/books/models.py:95
+msgid "year published"
+msgstr "год издания"
+
+#: apps/books/services/images.py:48
+msgid "Upload a valid JPG, PNG or WebP image."
+msgstr "Загрузите корректное изображение JPG, PNG или WebP."
+
+#: apps/books/services/images.py:52
+msgid "Only JPG, PNG and WebP images are allowed."
+msgstr "Разрешены только изображения JPG, PNG и WebP."
+
+#: apps/books/services/images.py:54
+msgid "The image is too large in pixels."
+msgstr "Изображение слишком большое по количеству пикселей."
+
+#: apps/books/services/images.py:63
+msgid "The cover must be at most %(limit)s MB."
+msgstr "Размер обложки должен быть не больше %(limit)s МБ."
+
+#: apps/books/views.py:37
+msgid "All"
+msgstr "Все"
+
+#: apps/books/views.py:38
+msgid "Book %(index)s of %(total)s: %(title)s by %(author)s"
+msgstr "Книга %(index)s из %(total)s: «%(title)s», %(author)s"
+
+#: apps/books/views.py:39
+msgid "Open the page of “%(title)s” by %(author)s"
+msgstr "Открыть страницу книги «%(title)s», %(author)s"
+
+#: apps/books/views.py:40
+msgid "No books in this genre yet."
+msgstr "В этом жанре пока нет книг."
+
+#: apps/books/views.py:41
+msgid "Could not load the books. Check your connection and try again."
+msgstr "Не удалось загрузить книги. Проверьте подключение и попробуйте ещё раз."
+
+#: apps/books/views.py:42
+msgid "Loading books…"
+msgstr "Загружаем книги…"
+
+#: config/settings/base.py:103
+msgid "Uzbek"
+msgstr "Узбекский"
+
+#: config/settings/base.py:104
+msgid "Russian"
+msgstr "Русский"
+
+#: config/settings/base.py:105
+msgid "English"
+msgstr "Английский"
+
+#: templates/404.html:10
+#: templates/books/about.html:16
+#: templates/books/detail.html:33
+msgid "Back to shelf"
+msgstr "Вернуться к полке"
+
+#: templates/404.html:4
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+#: templates/404.html:8
+msgid "This page is not on the shelf"
+msgstr "Этой страницы нет на полке"
+
+#: templates/404.html:9
+msgid "The book may have been moved or is not published yet."
+msgstr "Возможно, книгу переместили или она ещё не опубликована."
+
+#: templates/base.html:26
+msgid "Skip to content"
+msgstr "Перейти к содержимому"
+
+#: templates/base.html:30
+msgid "Site"
+msgstr "Сайт"
+
+#: templates/base.html:31
+#: templates/books/about.html:4
+msgid "About"
+msgstr "Обо мне"
+
+#: templates/base.html:32
+msgid "Language"
+msgstr "Язык"
+
+#: templates/base.html:48
+msgid "One book at a time."
+msgstr "По одной книге за раз."
+
+#: templates/base.html:7
+msgid "The books I have read, on a quiet three-dimensional shelf."
+msgstr "Книги, которые я прочитал, на тихой трёхмерной полке."
+
+#: templates/books/about.html:10
+msgid "Hi, I'm Diyorbek. This is my personal shelf: the books I have read, the ones I am reading now and a few I am looking forward to."
+msgstr "Привет, я Диёрбек. Это моя личная полка: книги, которые я прочитал, читаю сейчас, и несколько тех, что жду с нетерпением."
+
+#: templates/books/about.html:11
+msgid "Each book has a short description, my own notes and a line that stayed with me. The shelf is not a ranking, just a quiet record of reading."
+msgstr "У каждой книги есть короткое описание, мои заметки и строка, которая мне запомнилась. Полка — не рейтинг, а тихий дневник чтения."
+
+#: templates/books/about.html:13
+msgid "books read"
+msgstr "прочитано книг"
+
+#: templates/books/about.html:14
+msgid "reading now"
+msgstr "читаю сейчас"
+
+#: templates/books/about.html:5
+msgid "Why this shelf exists and how the books get here."
+msgstr "Зачем нужна эта полка и как на неё попадают книги."
+
+#: templates/books/about.html:9
+msgid "About this shelf"
+msgstr "Об этой полке"
+
+#: templates/books/detail.html:41
+msgid "%(pages)s pages"
+msgstr "Страниц: %(pages)s"
+
+#: templates/books/detail.html:45
+msgid "Rating: %(rating)s out of 5"
+msgstr "Оценка: %(rating)s из 5"
+
+#: templates/books/detail.html:61
+msgid "Favourite quote"
+msgstr "Любимая цитата"
+
+#: templates/books/detail.html:68
+msgid "Where to read or buy"
+msgstr "Где прочитать или купить"
+
+#: templates/books/detail.html:70
+msgid "opens in a new tab"
+msgstr "откроется в новой вкладке"
+
+#: templates/books/home.html:14
+#: templates/books/home.html:4
+msgid "Books I have read"
+msgstr "Книги, которые я прочитал"
+
+#: templates/books/home.html:15
+msgid "A small library, one spine at a time. Pick a book to read my notes."
+msgstr "Маленькая библиотека, корешок за корешком. Выберите книгу, чтобы прочитать мои заметки."
+
+#: templates/books/home.html:18
+msgid "Genres"
+msgstr "Жанры"
+
+#: templates/books/home.html:24
+msgid "carousel"
+msgstr "карусель"
+
+#: templates/books/home.html:45
+msgid "Try again"
+msgstr "Попробовать снова"
+
+#: templates/books/home.html:49
+msgid "Previous book"
+msgstr "Предыдущая книга"
+
+#: templates/books/home.html:56
+msgid "Next book"
+msgstr "Следующая книга"
+
+#: templates/books/home.html:60
+msgid "Use ← → keys, scroll or swipe. Click the book in the middle to open it."
+msgstr "Листайте клавишами ← →, колёсиком или свайпом. Нажмите на книгу в центре, чтобы открыть её."
+
+#: templates/books/home.html:66
+msgid "All books"
+msgstr "Все книги"
+
+#: templates/books/home.html:71
+msgid "No books here yet."
+msgstr "Здесь пока нет книг."

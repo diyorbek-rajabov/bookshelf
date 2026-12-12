@@ -1,0 +1,52 @@
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{% translate "The books I have read, on a quiet three-dimensional shelf." %}{% endblock %}">
+  <meta name="theme-color" content="#F7F3EC">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  {% for link in language_links %}<link rel="alternate" hreflang="{{ link.code }}" href="{{ link.absolute_url }}">
+  {% endfor %}{% for link in language_links %}{% if link.code == "uz" %}<link rel="alternate" hreflang="x-default" href="{{ link.absolute_url }}">{% endif %}{% endfor %}
+  <meta property="og:site_name" content="{{ SITE_NAME }}">
+  <meta property="og:locale" content="{% if LANGUAGE_CODE == "uz" %}uz_UZ{% elif LANGUAGE_CODE == "ru" %}ru_RU{% else %}en_US{% endif %}">
+  {% block og %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ SITE_NAME }}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  {% endblock %}
+  <link rel="icon" href="{% static "favicon.svg" %}" type="image/svg+xml">
+  <link rel="preload" href="{% static "fonts/noto-serif-latin-wght-normal.woff2" %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static "fonts/inter-latin-wght-normal.woff2" %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static "css/main.css" %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="{% url "books:home" %}">{{ SITE_NAME }}</a>
+      <nav class="site-nav" aria-label="{% translate "Site" %}">
+        <a class="site-nav__link" href="{% url "books:about" %}"{% if request.resolver_match.url_name == "about" %} aria-current="page"{% endif %}>{% translate "About" %}</a>
+        <ul class="lang-switch" aria-label="{% translate "Language" %}">
+          {% for link in language_links %}
+          <li><a class="lang-switch__link" href="{{ link.url }}" hreflang="{{ link.code }}" lang="{{ link.code }}"
+                 title="{% if link.code == "uz" %}Oʻzbekcha{% elif link.code == "ru" %}Русский{% else %}English{% endif %}"
+                 {% if link.active %}aria-current="true"{% endif %}>{{ link.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>© {% now "Y" %} {{ SITE_NAME }} · {% translate "One book at a time." %}</p>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

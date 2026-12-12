@@ -1,0 +1,34 @@
+[project]
+name = "bookshelf"
+version = "1.0.0"
+description = "Diyorbek's Bookshelf: a personal 3D bookshelf website."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["apps/books/migrations", ".venv", "staticfiles", "media"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "C4", "RUF"]
+ignore = [
+  "RUF001", "RUF002", "RUF003",  # Uzbek ʻ ʼ and typographic quotes are intentional
+  "RUF012",                      # Django Meta/admin class attributes
+  "S308",                        # format_html is used deliberately in admin
+]
+
+[tool.ruff.lint.per-file-ignores]
+"apps/books/tests/*" = ["S101", "S105", "S106"]
+"config/settings/*" = ["F405"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
+filterwarnings = [
+  "ignore::DeprecationWarning:modeltranslation.*",
+  "ignore:No directory at:UserWarning",
+]
