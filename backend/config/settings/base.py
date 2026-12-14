@@ -89,6 +89,12 @@ TEMPLATES = [
 DATABASES = {
     "default": env.db("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
 }
+# A relative SQLite path (e.g. sqlite:///db.sqlite3) means "in the project root",
+# whichever folder the server is started from.
+_db_name = DATABASES["default"].get("NAME")
+_is_sqlite = DATABASES["default"]["ENGINE"].endswith("sqlite3")
+if _is_sqlite and _db_name and _db_name != ":memory:" and not Path(_db_name).is_absolute():
+    DATABASES["default"]["NAME"] = str(BASE_DIR / _db_name)
 DATABASES["default"]["CONN_MAX_AGE"] = env.int("CONN_MAX_AGE", default=60)
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
@@ -126,7 +132,7 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [FRONTEND_DIR / "static"]
 
 MEDIA_URL = "/media/"
-MEDIA_ROOT = Path(env("MEDIA_ROOT", default=str(BASE_DIR / "media")))
+MEDIA_ROOT = BASE_DIR / env("MEDIA_ROOT", default="media")  # relative paths: from the project root
 
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
